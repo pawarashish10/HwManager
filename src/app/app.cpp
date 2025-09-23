@@ -243,6 +243,9 @@ bool app::handleHelp(std::vector<std::string> cmd) {
     std::cout << "  timer clearAll\n";
     std::cout << "  timer list\n\n";
 
+    std::cout << "  quit\n";
+    std::cout << "  exit\n\n";
+    
     std::cout << "  help\n";
 
     return true;
