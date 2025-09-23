@@ -22,10 +22,10 @@ void app::run(){
     while(true){
         std::cout<<"> ";
         if(!(std::getline(std::cin,line))) break;
+        res=parser_.parse(line);
         if (res.empty()) {
             continue;
         }
-        res=parser_.parse(line);
         if(res[0]=="quit" || res[0]=="exit"){
             std::cout<<"[ok]"<<std::endl;
             break;
