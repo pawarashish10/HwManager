@@ -35,7 +35,7 @@ bool timeManager::resetTimer(int id, int newInterval){
     return true;
 }
 
-bool timeManager::removeTimer(int id){
+bool timeManager::clearTimer(int id){
     std::lock_guard<std::mutex> lock(mtx_);
     if(id > MAX_TIMERS || id < 1){
         LOG_E("Please enter correct timer id");

@@ -26,7 +26,7 @@ public:
     bool clearAll();
     bool addTimer(int intervalSec, std::function<void()> callback);
     bool resetTimer(int id, int newInterval);
-    bool removeTimer(int id);
+    //bool removeTimer(int id);
     bool listTimers();
     int getInterval(int id);
     bool clearTimer(int id);
