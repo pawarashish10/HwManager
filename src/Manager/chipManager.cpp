@@ -54,10 +54,12 @@ bool chipManager::configureChip(int id, std::string desc, std::string ver, int m
 
 bool chipManager::showChip(int id) {
     std::lock_guard<std::mutex> lock(mtx_);
+    
     if (!valid_id(id)) {
         LOG_E("chip id invalid");
         return false;
     }
+    chip& c = chip_[id-1];
     std::cout << "Chip ID       : " << id << std::endl;
     std::cout << "Description   : " << chip_[id-1].getDescription() << std::endl;
     std::cout << "Memory (MB)   : " << chip_[id-1].getMem() << std::endl;
