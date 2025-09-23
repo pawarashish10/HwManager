@@ -12,8 +12,8 @@ std::vector<std::string> cmdParser::parse(const std::string &line){
     std::vector<std::string> res;
     std::istringstream iss(line);
     std::string word;
-    while(iss>>word){
-        if (word.front() == '"' && word.back() != '"') {
+    while(iss>>std::quoted(word)){
+        /*if (word.front() == '"' && word.back() != '"') {
                     std::string tmp = word;
                     while (iss >> word) {
                         tmp += " " + word;
@@ -28,7 +28,8 @@ std::vector<std::string> cmdParser::parse(const std::string &line){
                     if (!word.empty() && word.front() == '"') word.erase(0, 1);
                     if (!word.empty() && word.back() == '"') word.pop_back();
                     res.push_back(word);
-        }
+        }*/
+        res.push_back(word);
     }
     return res;
 }
