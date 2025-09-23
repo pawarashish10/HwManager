@@ -7,12 +7,13 @@
 
 #include "cmdParser/cmdParser.h"
 #include <sstream>
+#include <iomanip> 
 
 std::vector<std::string> cmdParser::parse(const std::string &line){
     std::vector<std::string> res;
     std::istringstream iss(line);
     std::string word;
-    while(iss>>word){
+    while(iss>>std::quoted(word)){
         res.push_back(word);
     }
     return res;

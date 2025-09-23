@@ -207,7 +207,7 @@ bool app::handleTimer(std::vector<std::string> cmd){
     } else if (cmd[1] == "list") {
         return timeMgr_.listTimers();
     } else{
-        LOG_E("Unknown subcommand. Use 'chip help' for usage.");
+        LOG_E("Unknown subcommand. Use 'help' for usage.");
         return false;
     }
     return false;
