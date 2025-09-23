@@ -50,7 +50,7 @@ bool timeManager::removeTimer(int id){
     return true;
 }
 
-bool timeManager::clearTimer(int id){
+/*bool timeManager::clearTimer(int id){
     std::lock_guard<std::mutex> lock(mtx_);
     if(timers_[id].isActive()){
         timers_[id].stop();
@@ -58,10 +58,19 @@ bool timeManager::clearTimer(int id){
     
     LOG_I("timer"+std::to_string(id) + "is cleared");
     return true;
-}
+}*/
 
-bool timeManager::getInterval(int id){
-    return timers_[id].getInterval();
+int timeManager::getInterval(int id){
+    std::lock_guard<std::mutex> lock(mtx_);
+    if (id < 1 || id > ::MAX_TIMERS) {
+        LOG_E("Please enter correct timer id");
+        return -1;
+    }
+    if (!timers_[id-1].isActive()) {
+        LOG_E("Entered timer is not active now");
+        return -1;
+    }
+    return timers_[id-1].getInterval();
 }
 
 bool timeManager::clearAll(){

@@ -27,4 +27,5 @@ public:
     bool handleChip(std::vector<std::string> cmd);
     bool handleApply(std::vector<std::string> cmd);
     bool handleTimer(std::vector<std::string> cmd);
+    bool handleHelp(std::vector<std::string> cmd); 
 };

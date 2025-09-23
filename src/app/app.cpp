@@ -32,19 +32,20 @@ void app::run(){
             }else { std::cout<<"[failed]"<<std::endl;}
             
         }else if(res[0]=="apply"){
-            std::cout<<"handle apply"<<std::endl;
+            //std::cout<<"handle apply"<<std::endl;
             if(handleApply(res)){
                 std::cout<<"[ok]"<<std::endl;
             }else { std::cout<<"[failed]"<<std::endl;}
         }else if(res[0]=="timer"){
-            std::cout<<"handle timer"<<std::endl;
+            //std::cout<<"handle timer"<<std::endl;
             if(handleTimer(res)){
                 std::cout<<"[ok]"<<std::endl;
             }else { std::cout<<"[failed]"<<std::endl;}
-        } else if(res[0]=="log"){
-            std::cout<<"handle log"<<std::endl;
         } else if(res[0]=="help"){
-            std::cout<<"handle help"<<std::endl;
+            //std::cout<<"handle help"<<std::endl;
+            if(handleHelp(res)){
+                std::cout<<"[ok]"<<std::endl;
+            }else { std::cout<<"[failed]"<<std::endl;}
         }else{
             std::cout<<"Incorrect command \n Please use 'help' command to know usage"<<std::endl;
         }
@@ -171,7 +172,7 @@ bool app::handleTimer(std::vector<std::string> cmd){
             LOG_E("Usage: timer set <index> <sec>");
             return false;
         }
-        if (id < 0 || id >= MAX_TIMERS) {
+        if (id < 1 || id > MAX_TIMERS) {
             LOG_E("invalid timer ID");
             return false;
         }
@@ -181,7 +182,7 @@ bool app::handleTimer(std::vector<std::string> cmd){
             LOG_E("Usage: timer reset <index>");
             return false;
         }
-        if (id < 0 || id >= MAX_TIMERS) {
+        if (id < 1 || id > MAX_TIMERS) {
             LOG_E("Invalid Timer index");
             return false;
         }
@@ -191,7 +192,7 @@ bool app::handleTimer(std::vector<std::string> cmd){
             LOG_E("Usage: timer clear <index>");
             return false;
         }
-        if (id < 0 || id >= MAX_TIMERS) {
+        if (id < 1 || id > MAX_TIMERS) {
             LOG_E("Invalid Timer index ");
             return false;
         }
@@ -210,4 +211,31 @@ bool app::handleTimer(std::vector<std::string> cmd){
         return false;
     }
     return false;
+}
+
+bool app::handleHelp(std::vector<std::string> cmd) {
+    if (cmd.size() > 1) {
+        LOG_E("Usage: help   (no extra arguments)");
+        return false;
+    }
+
+    LOG_I("Available commands:");
+    LOG_I("  chip set <id> [-desc=...] [-mem=...] [-ver=...]");
+    LOG_I("  chip show <id>");
+    LOG_I("  chip showAll");
+    LOG_I("  chip clear <id>");
+    LOG_I("  chip clearAll");
+
+    LOG_I("  apply");
+
+    LOG_I("  timer add <sec>");
+    LOG_I("  timer set <id> <sec>");
+    LOG_I("  timer reset <id>");
+    LOG_I("  timer clear <id>");
+    LOG_I("  timer clearAll");
+    LOG_I("  timer list");
+
+    LOG_I("  help");
+
+    return true;
 }

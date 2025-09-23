@@ -28,7 +28,7 @@ public:
     bool resetTimer(int id, int newInterval);
     bool removeTimer(int id);
     bool listTimers();
-    bool getInterval(int id);
+    int getInterval(int id);
     bool clearTimer(int id);
     
 };
