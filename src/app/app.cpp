@@ -87,6 +87,9 @@ bool app::handleChip(std::vector<std::string> cmd){
         for(int i = 3; i < cmd.size(); i++){
             if (cmd[i].rfind("-desc=", 0) == 0) {
                 desc = cmd[i].substr(6);
+                while (i + 1 < cmd.size() && cmd[i + 1].rfind("-", 0) != 0) {
+                    desc += " " + cmd[++i];
+                }
             } else if (cmd[i].rfind("-mem=", 0) == 0) {
                 if (!to_int(cmd[i].substr(5), mem)) {
                     LOG_E("Invalid mem input");
@@ -94,6 +97,9 @@ bool app::handleChip(std::vector<std::string> cmd){
                 }
             } else if (cmd[i].rfind("-ver=", 0) == 0) {
                 ver = cmd[i].substr(5);
+                while (i + 1 < cmd.size() && cmd[i + 1].rfind("-", 0) != 0) {
+                    ver += " " + cmd[++i];
+                }
             } else {
                 LOG_E("Unknown option: " + cmd[i]);
                 LOG_E("Please enter inputs correctly: use help");
