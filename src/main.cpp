@@ -8,7 +8,7 @@
 #include "logger.h"
 #include <iostream>
 #include "cmdParser.h"
-#include "app.h"
+#include "app/app.h"
 
 int main(int argc, const char * argv[]) {
     logLevel lvl = logLevel::INFO;
