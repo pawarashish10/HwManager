@@ -5,7 +5,7 @@
 //  Created by Ashish Pawar on 9/19/25.
 //
 
-#include "log/logger.h"
+#include "Logger/logger.h"
 #include <iostream>
 #include "cmdParser/cmdParser.h"
 #include "app/app.h"
