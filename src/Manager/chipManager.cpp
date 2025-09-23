@@ -62,6 +62,7 @@ bool chipManager::showChip(int id) {
     std::cout << "Description   : " << chip_[id-1].getDescription() << std::endl;
     std::cout << "Memory (MB)   : " << chip_[id-1].getMem() << std::endl;
     std::cout << "Version       : " << chip_[id-1].getVersion() << std::endl;
+    std::cout << "Configured    : " << (c.isConfigured() ? "Yes" : "No") << std::endl;
     return true;
 }
 
