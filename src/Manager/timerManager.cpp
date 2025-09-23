@@ -84,17 +84,18 @@ bool timeManager::clearAll(){
     return true;
 }
 
-bool timeManager::listTimers(){
+bool timeManager::listTimers() {
     std::lock_guard<std::mutex> lock(mtx_);
 
-    LOG_I("Listing timers:");
+    std::cout << "Listing timers:" << std::endl;
     for (int i = 0; i < MAX_TIMERS; ++i) {
         if (timers_[i].getInterval() > 0 && timers_[i].isActive()) {
-            LOG_I("Timer :" + std::to_string(i) +
-                  " -> interval: " + std::to_string(timers_[i].getInterval()) +
-                  " sec");
+            std::cout << "Timer " << (i + 1)
+                      << " -> interval: " << timers_[i].getInterval()
+                      << " sec" << std::endl;
         } else {
-            LOG_I("Timer :" + std::to_string(i) + " -> not active");
+            std::cout << "Timer " << (i + 1)
+                      << " -> not active" << std::endl;
         }
     }
     return true;

@@ -58,10 +58,10 @@ bool chipManager::showChip(int id) {
         LOG_E("chip id invalid");
         return false;
     }
-    LOG_I("Chip ID :" + std::to_string(id));
-    LOG_I("Description :" + chip_[id-1].getDescription());
-    LOG_I("Memory :" + std::to_string(chip_[id-1].getMem()));
-    LOG_I("Version :" + chip_[id-1].getVersion());
+    std::cout << "Chip ID       : " << id << std::endl;
+    std::cout << "Description   : " << chip_[id-1].getDescription() << std::endl;
+    std::cout << "Memory (MB)   : " << chip_[id-1].getMem() << std::endl;
+    std::cout << "Version       : " << chip_[id-1].getVersion() << std::endl;
     return true;
 }
 
@@ -71,14 +71,13 @@ bool chipManager::showAll() {
     for (size_t i = 0; i < chip_.size(); i++) {
         chip& c = chip_[i];
 
-        LOG_I("---------------");
-        LOG_I("Chip ID: " + std::to_string(i + 1));
-        LOG_I("Description: " + c.getDescription());
-        LOG_I("Memory: " + std::to_string(c.getMem()));
-        LOG_I("Version: " + c.getVersion());
-        LOG_I("Configured: " + std::string(c.isConfigured() ? "Yes" : "No"));
+        std::cout << "---------------" << std::endl;
+        std::cout << "Chip ID       : " << (i + 1) << std::endl;
+        std::cout << "Description   : " << c.getDescription() << std::endl;
+        std::cout << "Memory (MB)   : " << c.getMem() << std::endl;
+        std::cout << "Version       : " << c.getVersion() << std::endl;
+        std::cout << "Configured    : " << (c.isConfigured() ? "Yes" : "No") << std::endl;
     }
-
     return true;
 }
 

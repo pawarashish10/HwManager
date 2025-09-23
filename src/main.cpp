@@ -39,8 +39,8 @@ int main(int argc, const char * argv[]) {
     a.run();
     LOG_I("Ending the App");
     
-    LOG_I("info msg");
+    /*LOG_I("info msg");
     LOG_D("debug msg");
     LOG_W("warning msg");
-    LOG_E("error msg");
+    LOG_E("error msg");*/
 }

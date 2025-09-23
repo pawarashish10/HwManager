@@ -215,27 +215,29 @@ bool app::handleTimer(std::vector<std::string> cmd){
 
 bool app::handleHelp(std::vector<std::string> cmd) {
     if (cmd.size() > 1) {
-        LOG_E("Usage: help   (no extra arguments)");
+        std::cerr << "Usage: help   (no extra arguments)" << std::endl;
         return false;
     }
 
-    LOG_I("Available commands:");
-    LOG_I("  chip set <id> [-desc=...] [-mem=...] [-ver=...]");
-    LOG_I("  chip show <id>");
-    LOG_I("  chip showAll");
-    LOG_I("  chip clear <id>");
-    LOG_I("  chip clearAll");
+    std::cout << "Hardware Manager interactive shell\n";
+    std::cout << "Available commands:\n";
 
-    LOG_I("  apply");
+    std::cout << "  chip set <id> [-desc=...] [-mem=...] [-ver=...]\n";
+    std::cout << "  chip show <id>\n";
+    std::cout << "  chip showAll\n";
+    std::cout << "  chip clear <id>\n";
+    std::cout << "  chip clearAll\n\n";
 
-    LOG_I("  timer add <sec>");
-    LOG_I("  timer set <id> <sec>");
-    LOG_I("  timer reset <id>");
-    LOG_I("  timer clear <id>");
-    LOG_I("  timer clearAll");
-    LOG_I("  timer list");
+    std::cout << "  apply\n\n";
 
-    LOG_I("  help");
+    std::cout << "  timer add <sec>\n";
+    std::cout << "  timer set <id> <sec>\n";
+    std::cout << "  timer reset <id>\n";
+    std::cout << "  timer clear <id>\n";
+    std::cout << "  timer clearAll\n";
+    std::cout << "  timer list\n\n";
+
+    std::cout << "  help\n";
 
     return true;
 }
