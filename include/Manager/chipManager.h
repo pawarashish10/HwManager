@@ -9,7 +9,7 @@
 #define chipManager_hpp
 #include <stdio.h>
 #endif /* chipManager_hpp */
-#include "chip.h"
+#include "chip/chip.h"
 #include <mutex>
 #include <array>
 #include "logger.h"

@@ -5,9 +5,9 @@
 //  Created by Ashish Pawar on 9/19/25.
 //
 
-#include "logger.h"
+#include "log/logger.h"
 #include <iostream>
-#include "cmdParser.h"
+#include "cmdParser/cmdParser.h"
 #include "app/app.h"
 
 int main(int argc, const char * argv[]) {

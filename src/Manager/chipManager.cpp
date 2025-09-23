@@ -5,7 +5,7 @@
 //  Created by Ashish Pawar on 9/20/25.
 //
 
-#include "chipManager.h"
+#include "Manager/chipManager.h"
 
 chipManager::chipManager():applied_(false), dirty_(true), chip_({chip(1),chip(2),chip(3)}){}
 

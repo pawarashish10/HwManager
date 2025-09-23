@@ -12,9 +12,9 @@
 
 #endif /* timerManager_hpp */
 #include <mutex>
-#include "timer.h"
-#include "config.h"
-#include "logger.h"
+#include "timer/timer.h"
+#include "app/config.h"
+#include "log/logger.h"
 
 class timeManager{
 private:

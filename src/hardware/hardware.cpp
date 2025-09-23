@@ -5,7 +5,7 @@
 //  Created by Ashish Pawar on 9/21/25.
 //
 
-#include "hardware.h"
+#include "hardware/hardware.h"
 hardware::hardware(bool& applied, const std::string& ttyPath)
     : applied_(applied) {
     if (!ttyPath.empty()) {

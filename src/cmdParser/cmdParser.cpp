@@ -5,7 +5,7 @@
 //  Created by Ashish Pawar on 9/19/25.
 //
 
-#include "cmdParser.h"
+#include "cmdParser/cmdParser.h"
 #include <sstream>
 
 std::vector<std::string> cmdParser::parse(const std::string &line){

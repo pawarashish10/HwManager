@@ -10,10 +10,10 @@
 #define app_hpp
 #include <stdio.h>
 #endif /* app_hpp */
-#include "cmdParser.h"
-#include "chipManager.h"
-#include "hardware.h"
-#include "timerManager.h"
+#include "cmdParser/cmdParser.h"
+#include "Manager/chipManager.h"
+#include "hardware/hardware.h"
+#include "timer/timerManager.h"
 
 class app{
 private:

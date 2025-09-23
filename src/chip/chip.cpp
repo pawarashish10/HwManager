@@ -5,7 +5,7 @@
 //  Created by Ashish Pawar on 9/20/25.
 //
 
-#include "chip.h"
+#include "chip/chip.h"
 
 chip::chip(int id){
     chipId_ = id;

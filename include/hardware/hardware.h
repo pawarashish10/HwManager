@@ -11,7 +11,7 @@
 #endif /* hardware_hpp */
 #include <iostream>
 #include <fstream>
-#include "logger.h"
+#include "log/logger.h"
 
 class hardware{
 private:
