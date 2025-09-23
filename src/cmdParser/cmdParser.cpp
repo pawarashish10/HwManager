@@ -7,6 +7,7 @@
 
 #include "cmdParser/cmdParser.h"
 #include <sstream>
+#include <iomanip>
 
 std::vector<std::string> cmdParser::parse(const std::string &line){
     std::vector<std::string> res;
