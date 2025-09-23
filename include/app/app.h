@@ -13,7 +13,7 @@
 #include "cmdParser/cmdParser.h"
 #include "Manager/chipManager.h"
 #include "hardware/hardware.h"
-#include "timer/timerManager.h"
+#include "Manager/timerManager.h"
 
 class app{
 private:
