@@ -13,6 +13,9 @@
 #include <string>
 #include <vector>
 #include "Logger/logger.h"
+#include <algorithm>
+#include <string>
+#include <cctype>
 
 class cmdParser{
 private:
